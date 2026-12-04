@@ -1,0 +1,549 @@
+
+/* ==========================================
+   PREMIUM 3D CERTIFICATE ROBOT GUIDE
+   ========================================== */
+
+.cbot__stand {
+  position: absolute;
+  left: 1%;
+  bottom: 0;
+  width: 150px;
+  z-index: 35;
+  pointer-events: none;
+  perspective: 900px;
+}
+
+.cbot .cbot__stand {
+  position: static;
+  width: 150px;
+  flex: none;
+}
+
+/* Robot */
+.rb {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  position: relative;
+  z-index: 5;
+  animation: botFloat 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 18px 18px #1e3a8a55);
+}
+
+.rb .hd,
+.rb .bd,
+.rb .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .35s cubic-bezier(.3,.8,.3,1);
+}
+
+.rb .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 5px #fff);
+  animation: botBlink 4.5s infinite;
+}
+
+.rb .arm-r {
+  transform-origin: 127px 110px;
+}
+
+.rb .arm-l {
+  transform-origin: 33px 110px;
+}
+
+/* Robot face movement */
+.rb.nx .hd,
+.rb.pv .hd {
+  transform: translateX(9px) scaleX(.9) rotate(4deg);
+}
+
+.rb.nx .eyes,
+.rb.pv .eyes {
+  transform: translateX(7px);
+}
+
+.rb.nx .bd,
+.rb.pv .bd {
+  transform: translateX(4px) scaleX(.92);
+}
+
+.rb.nx .arm-r {
+  animation: armNx 1s cubic-bezier(.4,0,.2,1);
+}
+
+.rb.pv .arm-r {
+  animation: armPv 1s cubic-bezier(.4,0,.2,1);
+}
+
+.rb.nx .arm-l,
+.rb.pv .arm-l {
+  animation: armHold 1s ease;
+}
+
+@keyframes armNx {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-100deg); }
+  70% { transform: rotate(-42deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes armPv {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(-45deg); }
+  65% { transform: rotate(-105deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes armHold {
+  50% { transform: rotate(10deg); }
+}
+
+/* Robot animation */
+@keyframes botFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes botBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(.1); }
+}
+
+/* ==========================================
+   3D EARTH GALAXY
+   ========================================== */
+
+.cbot__globes {
+  position: relative;
+  z-index: 1;
+  width: 190px;
+  height: 145px;
+  margin-top: -42px;
+  margin-left: -20px;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+/* Main Earth */
+.earth-main {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  left: 39px;
+  top: 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 3;
+
+  background:
+    radial-gradient(circle at 30% 25%,
+      #d9f8ff 0%,
+      #72d5ff 12%,
+      #1676e9 40%,
+      #07357e 75%,
+      #020d32 100%);
+
+  box-shadow:
+    inset -17px -12px 25px #020b32,
+    inset 7px 5px 15px #ffffff99,
+    0 0 12px #60d5ff,
+    0 0 30px #168bff,
+    0 0 55px #0875ff88;
+
+  animation: earthFloat 3.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Moving continents */
+.earth-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cg fill='%2347d99c'%3E%3Cpath d='M25 50q30-35 65-12t15 45-35 30-25 40-25-35 5-68z'/%3E%3Cpath d='M115 35q35-20 60 10t-15 35-40 5-15-30z'/%3E%3Cpath d='M140 105q35-20 55 15t-10 55-35-15-10-55z'/%3E%3Cpath d='M235 45q40-30 80-5t20 40-50 20-45-20z'/%3E%3Cpath d='M270 120q35-15 55 15t-20 35-40-10z'/%3E%3Cpath d='M350 55q30-20 45 10v40q-30 10-50-15z'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / auto 100% repeat-x;
+
+  animation: earthSpin 12s linear infinite;
+  opacity: .95;
+}
+
+/* Earth atmosphere and light */
+.earth-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 28% 22%,
+      #ffffffbb,
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 75% 80%,
+      #010724dd,
+      transparent 65%
+    );
+
+  box-shadow:
+    inset 0 0 10px #bceeff,
+    0 0 10px #38bdf8;
+}
+
+/* Glowing platform below Earth */
+.earth-base {
+  position: absolute;
+  width: 140px;
+  height: 30px;
+  left: 25px;
+  top: 105px;
+  z-index: 2;
+
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 10px #38bdf8,
+    0 0 25px #0875ff,
+    inset 0 0 12px #38bdf8;
+
+  transform: rotateX(65deg);
+  animation: basePulse 2.5s ease-in-out infinite;
+}
+
+/* Three orbit rings */
+.earth-ring {
+  position: absolute;
+  left: 50%;
+  top: 55px;
+
+  width: 150px;
+  height: 75px;
+
+  margin-left: -75px;
+  margin-top: -37px;
+
+  border: 1px solid #38bdf899;
+  border-radius: 50%;
+
+  transform-style: preserve-3d;
+  z-index: 4;
+}
+
+.ring-one {
+  animation: orbitOne 7s linear infinite;
+  transform: rotateX(65deg);
+}
+
+.ring-two {
+  width: 175px;
+  height: 90px;
+  margin-left: -87px;
+  margin-top: -45px;
+  animation: orbitTwo 10s linear infinite;
+}
+
+.ring-three {
+  width: 130px;
+  height: 110px;
+  margin-left: -65px;
+  margin-top: -55px;
+  animation: orbitThree 8s linear infinite;
+}
+
+/* Small Earths */
+.small-earth {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: -12px;
+
+  width: 29px;
+  height: 29px;
+  margin-left: -14px;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 30% 25%,
+      #a8f1ff,
+      #2488ff 45%,
+      #061c66 100%);
+
+  box-shadow:
+    inset -6px -5px 8px #020b35,
+    inset 3px 3px 7px #ffffff99,
+    0 0 12px #38bdf8,
+    0 0 20px #0875ff;
+}
+
+.small-earth:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%2347d99c'%3E%3Cpath d='M12 30q10-14 26-8t4 20-18 14-12 16-8-14 8-28z'/%3E%3Cpath d='M58 20q16-8 30 2t-4 18-20 6-8-14z'/%3E%3Cpath d='M70 52q16-6 22 10t-6 28-16-10 0-28z'/%3E%3Cpath d='M118 24q18-12 36-2t14 22-24 8-22-8z'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / auto 100% repeat-x;
+
+  animation: earthSpin 7s linear infinite;
+}
+
+.small-earth:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #fff9, transparent 40%),
+    radial-gradient(circle at 75% 80%, #020b35aa, transparent 65%);
+}
+
+.earth-two {
+  width: 25px;
+  height: 25px;
+}
+
+.earth-three {
+  width: 22px;
+  height: 22px;
+}
+
+/* Orbital movement */
+@keyframes orbitOne {
+  from { transform: rotateX(65deg) rotate(0deg); }
+  to { transform: rotateX(65deg) rotate(360deg); }
+}
+
+@keyframes orbitTwo {
+  from { transform: rotateX(55deg) rotate(120deg); }
+  to { transform: rotateX(55deg) rotate(480deg); }
+}
+
+@keyframes orbitThree {
+  from { transform: rotateX(72deg) rotate(240deg); }
+  to { transform: rotateX(72deg) rotate(600deg); }
+}
+
+/* Main Earth movement */
+@keyframes earthFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotateY(8deg);
+  }
+}
+
+@keyframes earthSpin {
+  to { background-position: 200% 0; }
+}
+
+@keyframes basePulse {
+  0%, 100% {
+    opacity: .65;
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+}
+
+/* Floating particles */
+.earth-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.earth-particles:before,
+.earth-particles:after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b9f5ff;
+  box-shadow:
+    0 0 8px #38bdf8,
+    0 0 16px #168bff;
+
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.earth-particles:before {
+  left: 10px;
+  top: 55px;
+}
+
+.earth-particles:after {
+  right: 8px;
+  top: 80px;
+  animation-delay: -1.5s;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(.7);
+    opacity: .4;
+  }
+
+  50% {
+    transform: translateY(-15px) scale(1.4);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   LIGHT SWEEP
+   ========================================== */
+
+.cbot__trail {
+  position: absolute;
+  left: 22%;
+  right: 6%;
+  top: 14%;
+  bottom: 14%;
+  z-index: 34;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(6px);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #7dd3fc77 50%,
+      transparent
+    );
+}
+
+.cbot__trail.go-l {
+  animation: trL .9s ease-out;
+}
+
+.cbot__trail.go-r {
+  animation: trR .9s ease-out;
+}
+
+@keyframes trL {
+  0% {
+    opacity: 0;
+    transform: translateX(40%) skewX(-14deg);
+  }
+
+  30% { opacity: 1; }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-40%) skewX(-14deg);
+  }
+}
+
+@keyframes trR {
+  0% {
+    opacity: 0;
+    transform: translateX(-40%) skewX(-14deg);
+  }
+
+  30% { opacity: 1; }
+
+  100% {
+    opacity: 0;
+    transform: translateX(40%) skewX(-14deg);
+  }
+}
+
+/* ==========================================
+   CHATBOT SPEECH BUBBLE
+   ========================================== */
+
+.cbot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 16px auto 0;
+  max-width: 780px;
+}
+
+.cbot__say {
+  position: relative;
+  min-width: 200px;
+  max-width: 440px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: .92rem;
+
+  background: var(--surface,#fff);
+  border: 1px solid var(--line,#dbe3f3);
+
+  box-shadow:
+    0 12px 28px -12px #1e3a8a44;
+}
+
+.cbot__say span:after {
+  content: "▍";
+  color: #2563eb;
+  animation: botCaret 1s steps(2) infinite;
+}
+
+@keyframes botCaret {
+  50% { opacity: 0; }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media(max-width:900px) {
+  .cbot {
+    gap: 10px;
+  }
+
+  .cbot__stand {
+    position: static;
+    width: 150px;
+  }
+
+  .cbot .cbot__stand {
+    width: 150px;
+  }
+
+  .cbot__globes {
+    transform: scale(.9);
+    transform-origin: top center;
+    margin-left: -20px;
+    margin-top: -42px;
+  }
+
+  .cbot__trail {
+    left: 6%;
+  }
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce) {
+  .rb,
+  .rb .eye,
+  .cbot__say span:after,
+  .earth-main,
+  .earth-ring,
+  .earth-base,
+  .earth-particles:before,
+  .earth-particles:after {
+    animation: none !important;
+  }
+}
