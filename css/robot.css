@@ -1,0 +1,62 @@
+/* ===== robot.css: animated 3D robot on a globe (Certifications section, left side) ===== */
+#certificates .container { position: relative; }
+.cert-bot { position: absolute; left: -10px; bottom: 96px; width: clamp(150px, 15vw, 230px); z-index: 3; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.cert-bot svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 24px rgba(6, 182, 212, .28)); }
+
+/* whole robot floats; head tilts toward the pointer; eyes follow it */
+.bt-man { animation: btFloat 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.bt-head { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--tilt, 0deg)); transition: transform .25s ease-out; }
+.bt-eyes { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .2s ease-out; }
+.bt-eye { transform-box: fill-box; transform-origin: center; animation: btBlink 5s infinite; }
+.bt-armL, .bt-armR { transform-box: fill-box; transform-origin: 50% 8%; }
+.bt-armL { animation: btArmL 4.2s ease-in-out infinite; }
+.bt-armR { animation: btArmR 4.2s ease-in-out infinite; }
+.cert-bot.wave .bt-armR { animation: btWave .7s ease-in-out 3; }
+.cert-bot.wave .bt-man { animation: btJump .7s ease-out 1, btFloat 4.2s ease-in-out .7s infinite; }
+.bt-core { animation: btPulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bt-land { animation: btSpin 16s linear infinite; }
+.bt-ring { transform-box: fill-box; transform-origin: center; animation: btRing 6s ease-in-out infinite; }
+.bt-sat { offset-path: path('M-100 0 a100 26 0 1 0 200 0 a100 26 0 1 0 -200 0'); offset-rotate: 0deg; animation: btOrbit 7s linear infinite; }
+.bt-pad { animation: btPad 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* certificate changed: right hand reaches out toward the gallery */
+.cert-bot { --pt: -80deg; }
+.cert-bot.present .bt-armR { animation: btPresent 2.2s ease-in-out 1; }
+@keyframes btPresent { 0% { transform: rotate(-4deg); } 18% { transform: rotate(var(--pt)); } 28% { transform: rotate(calc(var(--pt) + 10deg)); } 38%, 82% { transform: rotate(var(--pt)); } 100% { transform: rotate(-4deg); } }
+
+/* name plate under the robot */
+.bt-plate { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 250px; text-align: center; padding: 8px 16px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); line-height: 1.3; }
+.bt-plate:empty { display: none; }
+.bt-plate small { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bt-plate b { display: block; font-family: var(--font-d); font-size: .95rem; }
+.bt-plate em { display: block; font-style: normal; font-size: .8rem; font-weight: 600; color: var(--amber); }
+.bt-plate.swap { animation: btPlate .55s var(--ease); }
+@keyframes btPlate { from { opacity: 0; transform: translate(-50%, -14px) scale(.9); } }
+
+@keyframes btFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes btJump { 40% { transform: translateY(-26px); } }
+@keyframes btBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes btArmL { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-6deg); } }
+@keyframes btArmR { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+@keyframes btWave { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-125deg); } }
+@keyframes btPulse { 50% { opacity: .45; transform: scale(.8); } }
+@keyframes btSpin { to { transform: translateX(-140px); } }
+@keyframes btRing { 50% { opacity: .5; transform: scale(1.03); } }
+@keyframes btOrbit { to { offset-distance: 100%; } }
+@keyframes btPad { 50% { opacity: .55; transform: scale(1.06); } }
+
+/* speech bubble */
+.bt-bubble { position: absolute; left: 62%; top: 2%; padding: 7px 13px; border-radius: 14px 14px 14px 4px; white-space: nowrap; font-size: .8rem; font-weight: 700; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); opacity: 0; transform: translateY(8px) scale(.9); transform-origin: left bottom; pointer-events: none; transition: opacity .3s, transform .35s var(--ease); }
+.cert-bot:hover .bt-bubble, .cert-bot.say .bt-bubble { opacity: 1; transform: none; }
+
+/* when the gallery has no room beside it (tablet / phone) the robot sits centered under the arrows */
+@media (max-width: 1100px) {
+  .cert-bot { position: relative; left: auto; bottom: auto; width: 150px; margin: 18px auto 96px; --pt: -150deg; }
+  .bt-bubble { left: 66%; }
+}
+@media (max-width: 520px) { .cert-bot { width: 130px; } .bt-plate { max-width: 220px; } }
+@media (min-width: 1600px) { .cert-bot { left: 0; } }
+.cert-bot.off * { animation-play-state: paused !important; }   /* pauses when scrolled out of view */
+@media (prefers-reduced-motion: reduce) { .bt-sat { animation: none; } .bt-bubble { transition: none; } }

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { padding-bottom: 80px; }
+    .bar { position: sticky; top: 0; z-index: 50; background: var(--glass); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .bar .container { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .bar h1 { font-family: var(--font-d); font-size: 1.15rem; }
+    .bar__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wrap { padding-top: 28px; }
+    .note { padding: 14px 18px; border-radius: 14px; background: rgba(6, 182, 212, .1); border: 1px solid rgba(6, 182, 212, .3); font-size: .9rem; margin-bottom: 22px; }
+    .note b { color: var(--c1); }
+    .layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); }
+    .panel h2 { font-family: var(--font-d); font-size: 1.05rem; margin-bottom: 16px; }
+    .form-grid { display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field select { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+    .hint { font-size: .78rem; color: var(--muted); }
+    .list { display: grid; gap: 10px; max-height: 70vh; overflow: auto; padding-right: 4px; }
+    .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); transition: border-color .25s, transform .25s; }
+    .item:hover { border-color: var(--c1); transform: translateX(4px); }
+    .item.editing { border-color: var(--amber); }
+    .item__thumb { width: 52px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--grad); flex-shrink: 0; }
+    .item__txt { flex: 1; min-width: 0; }
+    .item__txt b { display: block; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item__txt span { font-size: .78rem; color: var(--muted); }
+    .item .icon-btn { width: 34px; height: 34px; font-size: 1rem; }
+    .item .icon-btn:hover { transform: scale(1.1); }
+    .danger:hover { color: #ef4444 !important; border-color: #ef4444 !important; }
+    .toast { position: fixed; left: 50%; bottom: 26px; translate: -50% 20px; opacity: 0; padding: 12px 22px; border-radius: 999px; background: var(--grad); color: #fff; font-weight: 600; z-index: 3000; transition: .35s var(--ease); pointer-events: none; }
+    .toast.show { opacity: 1; translate: -50% 0; }
+    @media (max-width: 900px) { .layout, .row { grid-template-columns: 1fr; } .list { max-height: none; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="container">
+      <h1><i class="uil uil-setting"></i> Portfolio Admin</h1>
+      <div class="bar__btns">
+        <a class="btn btn--ghost btn--sm" href="index.html" target="_blank"><i class="uil uil-eye"></i> View site</a>
+        <button class="btn btn--ghost btn--sm" id="resetBtn"><i class="uil uil-redo"></i> Reset</button>
+        <button class="btn btn--primary btn--sm" id="exportBtn"><i class="uil uil-download-alt"></i> Download data.js</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container wrap">
+    <div class="note">
+      <b>How it works:</b> anything you add or edit here is saved in this browser and shows up instantly when you open <i>index.html</i> (preview).
+      To publish, click <b>Download data.js</b>, replace <code>data/data.js</code> with it and deploy.
+      Put project images in <code>img/projects/</code> and enter the path here, e.g. <code>img/projects/new.webp</code>.
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="projects">Projects</button>
+      <button class="tab" data-t="skills">Skills</button>
+      <button class="tab" data-t="certificates">Certificates</button>
+      <button class="tab" data-t="profile">Profile</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 id="formTitle">Add</h2>
+        <form class="form-grid" id="form"></form>
+      </section>
+      <section class="panel">
+        <h2 id="listTitle">List</h2>
+        <div class="list" id="list"></div>
+      </section>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data/data.js"></script>
+  <script>
+  (() => {
+    const $ = (s, el = document) => el.querySelector(s);
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const KEY = 'portfolio-data';
+    const clone = o => JSON.parse(JSON.stringify(o));
+
+    let data;
+    try { data = JSON.parse(localStorage.getItem(KEY)) || clone(window.PORTFOLIO); } catch (e) { data = clone(window.PORTFOLIO); }
+    let tab = 'projects', editing = null;
+
+    const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('show'), 2200); };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { toast('Browser storage is blocked. Use Download data.js'); } };
+
+    /* ---- field schemas ---- */
+    const F = {
+      projects: [
+        { k: 'title', l: 'Project name', req: 1 },
+        { k: 'category', l: 'Category', list: () => [...new Set(data.projects.map(p => p.category))], hint: 'The filter button is created from this name (e.g. Machine Learning, Power BI, Web)' },
+        { k: 'image', l: 'Image path', hint: 'leave empty for a gradient cover' },
+        { k: 'tags', l: 'Tags (comma separated)', csv: 1 },
+        { k: 'desc', l: 'Description', area: 1, req: 1 },
+        { k: 'highlights', l: 'Key highlights (one per line)', area: 1, lines: 1, hint: 'Shown in the project case view' },
+        { row: [{ k: 'github', l: 'GitHub link', type: 'url' }, { k: 'live', l: 'Live demo link', type: 'url' }] }
+      ],
+      certificates: [
+        { k: 'title', l: 'Certificate name', req: 1 },
+        { k: 'issuer', l: 'Issuer', req: 1 },
+        { k: 'image', l: 'Image path', req: 1, hint: 'e.g. img/certs/new.webp' }
+      ],
+      skills: [
+        { k: 'category', l: 'Category', list: () => data.skills.map(g => g.category), req: 1, hint: 'type a new name to create a new category' },
+        { k: 'name', l: 'Skill name', req: 1 },
+        { k: 'icon', l: 'Icon', hint: 'devicon path (python/python-original) or a full image URL. Icons: devicon.dev' }
+      ],
+      profile: [
+        { k: 'name', l: 'Name' }, { k: 'roles', l: 'Typing roles (comma separated)', csv: 1 },
+        { k: 'about', l: 'About', area: 1 },
+        { row: [{ k: 'email', l: 'Email' }, { k: 'location', l: 'Location' }] },
+        { row: [{ k: 'linkedin', l: 'LinkedIn' }, { k: 'github', l: 'GitHub' }] },
+        { row: [{ k: 'photo', l: 'Photo path' }, { k: 'resume', l: 'Resume path' }] },
+        { k: 'web3formsKey', l: 'Web3Forms access key' }
+      ]
+    };
+
+    const flatSkills = () => data.skills.flatMap((g, gi) => g.items.map((s, si) => ({ ...s, category: g.category, gi, si })));
+    const rowsOf = t => t === 'skills' ? flatSkills() : t === 'profile' ? [] : data[t];
+    const flat = f => f.row ? f.row : [f];
+
+    const fieldHtml = (f, v) => {
+      const val = f.csv ? (v || []).join(', ') : f.lines ? (v || []).join('\n') : (v ?? '');
+      const id = 'f_' + f.k;
+      const input = f.area ? `<textarea id="${id}" name="${f.k}" rows="4" ${f.req ? 'required' : ''}>${esc(val)}</textarea>`
+        : `<input id="${id}" name="${f.k}" type="${f.type || 'text'}" value="${esc(val)}" ${f.req ? 'required' : ''} ${f.list ? `list="dl_${f.k}"` : ''}>`
+          + (f.list ? `<datalist id="dl_${f.k}">${f.list().map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '');
+      return `<div class="field"><label for="${id}">${f.l}${f.req ? ' *' : ''}</label>${input}${f.hint ? `<span class="hint">${f.hint}</span>` : ''}</div>`;
+    };
+
+    function renderForm() {
+      const cur = tab === 'profile' ? data.profile : editing != null ? rowsOf(tab)[editing] : {};
+      $('#formTitle').textContent = tab === 'profile' ? 'Edit profile' : editing != null ? 'Edit' : 'Add new';
+      $('#form').innerHTML = F[tab].map(f => f.row ? `<div class="row">${f.row.map(x => fieldHtml(x, cur[x.k])).join('')}</div>` : fieldHtml(f, cur[f.k])).join('')
+        + `<div style="display:flex;gap:10px;flex-wrap:wrap">
+             <button class="btn btn--primary" type="submit"><i class="uil uil-check"></i> ${tab === 'profile' ? 'Save' : editing != null ? 'Update' : 'Add'}</button>
+             ${editing != null ? '<button class="btn btn--ghost" type="button" id="cancelEdit">Cancel</button>' : ''}
+           </div>`;
+      const c = $('#cancelEdit'); if (c) c.onclick = () => { editing = null; renderForm(); renderList(); };
+    }
+
+    function renderList() {
+      const rows = rowsOf(tab);
+      $('#listTitle').textContent = tab === 'profile' ? 'Preview' : `${rows.length} item${rows.length === 1 ? '' : 's'}`;
+      if (tab === 'profile') { $('#list').innerHTML = `<div class="item"><div class="item__txt"><b>${esc(data.profile.name)}</b><span>${esc(data.profile.roles.join(' · '))}</span></div></div>`; return; }
+      if (!rows.length) { $('#list').innerHTML = '<p class="empty">Nothing here yet. Add your first item using the form.</p>'; return; }
+      $('#list').innerHTML = rows.map((r, i) => {
+        const title = r.title || r.name, sub = tab === 'projects' ? r.category : tab === 'skills' ? r.category : r.issuer;
+        const img = tab === 'skills' ? '' : (r.image ? `<img class="item__thumb" src="${esc(r.image)}" alt="" onerror="this.removeAttribute('src')">` : '<span class="item__thumb"></span>');
+        return `<div class="item${editing === i ? ' editing' : ''}">${img}
+          <div class="item__txt"><b>${esc(title)}</b><span>${esc(sub || '')}</span></div>
+          ${tab !== 'skills' ? `<button class="icon-btn" data-a="up" data-i="${i}" aria-label="Move up"><i class="uil uil-arrow-up"></i></button><button class="icon-btn" data-a="down" data-i="${i}" aria-label="Move down"><i class="uil uil-arrow-down"></i></button>` : ''}
+          <button class="icon-btn" data-a="edit" data-i="${i}" aria-label="Edit"><i class="uil uil-pen"></i></button>
+          <button class="icon-btn danger" data-a="del" data-i="${i}" aria-label="Delete"><i class="uil uil-trash-alt"></i></button></div>`;
+      }).join('');
+    }
+
+    $('#list').addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const i = +b.dataset.i, a = b.dataset.a, arr = data[tab];
+      if (a === 'edit') { editing = i; renderForm(); renderList(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (a === 'del') {
+        if (!confirm('Delete this item?')) return;
+        if (tab === 'skills') { const r = flatSkills()[i]; data.skills[r.gi].items.splice(r.si, 1); data.skills = data.skills.filter(g => g.items.length); }
+        else arr.splice(i, 1);
+        editing = null; save(); renderForm(); renderList(); toast('Deleted'); return;
+      }
+      const j = a === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]]; save(); renderList();
+    });
+
+    $('#form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target));
+      F[tab].flatMap(flat).forEach(f => { fd[f.k] = f.lines ? (fd[f.k] || '').split('\n').map(s => s.trim()).filter(Boolean) : f.csv ? (fd[f.k] || '').split(',').map(s => s.trim()).filter(Boolean) : (fd[f.k] || '').trim(); });
+      if (tab === 'profile') { Object.assign(data.profile, fd); toast('Profile saved'); }
+      else if (tab === 'skills') {
+        const { category, name, icon } = fd, item = { name, icon };
+        if (editing != null) { const r = flatSkills()[editing]; data.skills[r.gi].items.splice(r.si, 1); }
+        let g = data.skills.find(x => x.category === category);
+        if (!g) { g = { category, items: [] }; data.skills.push(g); }
+        g.items.push(item);
+        data.skills = data.skills.filter(x => x.items.length);
+        toast(editing != null ? 'Updated' : 'Skill added'); editing = null;
+      } else {
+        if (editing != null) { data[tab][editing] = { ...data[tab][editing], ...fd }; toast('Updated'); }
+        else { data[tab].push(fd); toast('Added'); }
+        editing = null;
+      }
+      save(); renderForm(); renderList();
+    });
+
+    $('#tabs').addEventListener('click', e => {
+      const b = e.target.closest('.tab'); if (!b) return;
+      tab = b.dataset.t; editing = null;
+      document.querySelectorAll('#tabs .tab').forEach(t => t.classList.toggle('active', t === b));
+      renderForm(); renderList();
+    });
+
+    $('#exportBtn').onclick = () => {
+      const txt = `/* Exported from admin panel — ${new Date().toLocaleString()} */\nwindow.PORTFOLIO = ${JSON.stringify(data, null, 2)};\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([txt], { type: 'text/javascript' }));
+      a.download = 'data.js'; document.body.appendChild(a); a.click(); a.remove();
+      toast('data.js downloaded. Replace the file in the data/ folder');
+    };
+    $('#resetBtn').onclick = () => {
+      if (!confirm('Discard all admin changes and restore the original data from data/data.js?')) return;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      data = clone(window.PORTFOLIO); editing = null; renderForm(); renderList(); toast('Reset done');
+    };
+
+    renderForm(); renderList();
+  })();
+  </script>
+</body>
+</html>

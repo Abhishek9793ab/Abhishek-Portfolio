@@ -1,0 +1,181 @@
+/* =====================================================================
+   responsive.css — fully responsive + HD + hover + animation layer
+   Loaded LAST in index.html, so it only adds to / refines existing CSS.
+   Breakpoints: 4K 2200 · 2K 1600 · laptop 1080 · tablet 900 · phone 600/520 · tiny 360
+   ===================================================================== */
+
+/* ---------- 1. Base: no sideways scroll, crisp text & images ---------- */
+html { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+#certificates, #projects, .marquee, .hero { overflow-x: clip; }   /* 3D gallery & floating chips can't push the page wider */
+img { height: auto; image-rendering: auto; }
+.blob__in img, .card__media img, .cert__img img, .case__media img { height: 100%; }
+.container { width: min(1160px, 100% - clamp(28px, 5vw, 64px)); }
+.hero { min-height: 100vh; min-height: 100svh; }
+
+/* ---------- 2. Big screens (2K / 4K / TV): scale everything up for HD ---------- */
+@media (min-width: 1600px) {
+  html { font-size: 112.5%; }
+  .container { width: min(1380px, 100% - 160px); }
+  .blob { width: min(430px, 78vw); }
+  .skills { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .projects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+  .diary-shell { max-width: 1280px; }
+  .case__panel { width: min(1000px, 100%); }
+  .lightbox img { max-width: min(92vw, 1200px); max-height: 82vh; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 131%; }
+  .container { width: min(1700px, 100% - 240px); }
+  .diary-shell { max-width: 1500px; }
+}
+
+/* ---------- 3. Laptop / small desktop ---------- */
+@media (max-width: 1080px) {
+  .nav { gap: 12px; }
+  .nav__list { gap: 2px; }
+  .nav__link { padding: 8px 10px; font-size: .88rem; }
+  .hero__grid { gap: 34px; }
+}
+
+/* ---------- 4. Tablet & below ---------- */
+@media (max-width: 900px) {
+  .hero { min-height: auto; }
+  .hero__text { max-width: none; }
+  .nav__list { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; }
+  .nav__list.open .nav__link { animation: menuIn .45s var(--ease) backwards; }
+  .nav__list.open li:nth-child(2) .nav__link { animation-delay: .04s; }
+  .nav__list.open li:nth-child(3) .nav__link { animation-delay: .08s; }
+  .nav__list.open li:nth-child(4) .nav__link { animation-delay: .12s; }
+  .nav__list.open li:nth-child(5) .nav__link { animation-delay: .16s; }
+  .nav__list.open li:nth-child(6) .nav__link { animation-delay: .2s; }
+  .header { transition: box-shadow .3s, transform .4s var(--ease); }
+  .header.header--hide { transform: translateY(-100%); }
+  .section__head { margin-bottom: 30px; }
+  .icon-btn, .tab, .btn { min-height: 44px; }                 /* comfortable touch targets */
+  .icon-btn { min-width: 44px; }
+}
+@keyframes menuIn { from { opacity: 0; transform: translateX(-16px); } }
+
+/* ---------- 5. Phones ---------- */
+@media (max-width: 600px) {
+  .hero__btns { gap: 10px; }
+  .hero__btns .btn { flex: 1 1 calc(50% - 10px); justify-content: center; }
+  .hero__btns .btn--primary { flex-basis: 100%; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+  .stat b { font-size: 1.6rem; }
+  .tabs { gap: 7px; }
+  .tab { padding: 8px 14px; font-size: .84rem; }
+  .skills { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+  .skill { padding: 18px 10px; }
+  .skill img, .skill__fb { width: 42px; height: 42px; }
+  .info__card { padding: 16px; gap: 14px; }
+  .info__card i { width: 46px; height: 46px; font-size: 1.45rem; }
+  .case { padding: 10px; }
+  .case__panel { max-height: 94vh; max-height: 94dvh; border-radius: 20px; }
+  .case__media { aspect-ratio: 16 / 9; }
+  .dd-metrics { grid-template-columns: 1fr; }
+  .lightbox { padding: 12px; }
+  .lightbox img { max-width: 96vw; max-height: 72vh; }
+  .to-top { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .footer { margin-top: 60px; }
+}
+
+/* ---------- 6. Very small phones (iPhone SE / 320–360) ---------- */
+@media (max-width: 360px) {
+  .container { width: calc(100% - 24px); }
+  .hero__title { font-size: 2.1rem; }
+  .btn { padding: 10px 16px; font-size: .88rem; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .tl { padding: 18px 14px; }
+}
+
+/* ---------- 7. Phones in landscape ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding-top: 88px; min-height: auto; }
+  .case__panel { max-height: 96vh; max-height: 96dvh; }
+  .lightbox img { max-height: 64vh; }
+  .nav__list { max-height: calc(100vh - 70px); }
+}
+
+/* ---------- 8. Broken-icon fallback + image fade-in ---------- */
+.skill__fb { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: #fff; font: 800 1.25rem var(--font-d); background: var(--grad); }
+@keyframes imgIn { from { opacity: 0; filter: blur(10px); transform: scale(1.04); } }
+img.img-ok { animation: imgIn .7s var(--ease); }
+
+/* ---------- 9. Hover effects (mouse devices only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .nav__logo { transition: letter-spacing .35s var(--ease); }
+  .nav__logo:hover { letter-spacing: .04em; }
+  .hero__hi { transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+  .hero__hi:hover { transform: translateY(-2px); border-color: var(--c1); box-shadow: var(--shadow); }
+  .blob { transition: scale .5s var(--ease), box-shadow .4s; }
+  .blob:hover { scale: 1.04; box-shadow: 0 30px 70px -18px rgba(6, 182, 212, .55); }
+  .chip-float { transition: scale .3s var(--ease), border-color .3s; }
+  .chip-float:hover { scale: 1.1; border-color: var(--c1); animation-play-state: paused; }
+  .stat { transition: transform .3s var(--ease); }
+  .stat:hover { transform: translateY(-4px); }
+  .stat:hover b { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .tab:hover { transform: translateY(-2px); }
+  .tag { transition: background .25s, color .25s, transform .25s var(--ease); }
+  .tag:hover { background: var(--c1); color: #fff; transform: translateY(-2px); }
+  .card { transition: transform .25s ease-out, box-shadow .35s, opacity .3s, border-color .3s; }
+  .card:hover { border-color: rgba(6, 182, 212, .55); }
+  .card__title { transition: color .25s; }
+  .card:hover .card__title { color: var(--c1); }
+  .tl:hover .tl__title { color: var(--c1); }
+  .tl__title { transition: color .25s; }
+  .marquee__item { transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+  .marquee__item:hover { transform: translateY(-4px) scale(1.05); border-color: var(--c1); box-shadow: var(--shadow); }
+  .field input:hover, .field textarea:hover { border-color: rgba(6, 182, 212, .55); }
+  .footer .icon-btn:hover { background: var(--grad); color: #fff; border-color: transparent; }
+  .diary-category:hover .diary-folder { transform: translateY(-3px) rotate(-4deg); }
+  .diary-folder { transition: transform .3s var(--ease); }
+  /* shine sweep across primary buttons */
+  .btn--primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .btn--primary:hover::after { transform: translateX(120%); transition: transform .8s var(--ease); }
+}
+
+/* ---------- 10. Touch devices: tap feedback instead of hover ---------- */
+@media (hover: none) {
+  .btn:active, .tab:active, .icon-btn:active, .skill:active, .cert:active, .info__card:active, .nav__link:active { transform: scale(.96); transition-duration: .12s; }
+  .card:active { box-shadow: var(--shadow-lg); border-color: rgba(6, 182, 212, .55); }
+  .card__over { opacity: 1; background: linear-gradient(to top, rgba(6, 10, 20, .55), transparent 45%); }   /* overlay icons always visible on touch */
+  .card__over .icon-btn { transform: none; }
+}
+
+/* ---------- 11. Entrance animations & click ripple ---------- */
+.btn, .tab { position: relative; overflow: hidden; isolation: isolate; }
+.ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .28; transform: scale(0); pointer-events: none; animation: rip .65s ease-out forwards; z-index: -1; }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+
+@keyframes slideIn { from { opacity: 0; transform: translateX(-26px); } }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.92); } }
+.info.in .info__card { animation: slideIn .7s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 120ms + 120ms); }
+.form.in .field, .form.in .btn { animation: slideIn .7s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 110ms + 200ms); }
+.rv.in .stat { animation: popIn .6s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 110ms + 450ms); }
+.tabs .tab { animation: popIn .5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+.hero__btns .btn { animation: popIn .6s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 100ms + 350ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple, img.img-ok { animation: none !important; }
+  .header.header--hide { transform: none; }
+}
+
+/* ---------- 12. Projects diary on tablets / small laptops (761–1100px) ----------
+   The two-page book is too narrow for folder + text + "Open Folder" in one row,
+   so the button drops to its own line, exactly like on phones. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .diary-page { padding: 34px clamp(16px, 3vw, 32px); }
+  .diary-category { grid-template-columns: 68px 1fr; gap: 12px 14px; padding: 14px 16px; min-height: 0; }
+  .dc-folder { width: 62px; height: 52px; font-size: 1.4rem; }
+  .dc-open { grid-column: 1 / -1; justify-self: start; }
+  .dc-art { font-size: 3.6rem; }
+  .dc-text strong { font-size: 1.05rem; }
+  .dl-title { font-size: clamp(1.9rem, 4.2vw, 2.6rem); }
+  .dl-stage { height: 240px; }
+  .diary-laptop { width: min(240px, 70%); height: 148px; }
+  .diary-page-head { flex-wrap: wrap; }
+  .diary-page.right { padding-left: clamp(46px, 6.5vw, 64px); }   /* clear the spiral rings */
+  .diary-page.left { padding-right: clamp(46px, 6.5vw, 64px); }
+}
