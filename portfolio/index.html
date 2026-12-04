@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhishek Prajapati | Data Analyst & ML Engineer</title>
+  <meta name="description" content="Abhishek Prajapati — Data Analyst & AI/ML Specialist. Python, Machine Learning, Django, Power BI, SQL projects.">
+  <meta name="theme-color" content="#06b6d4">
+  <meta property="og:title" content="Abhishek Prajapati | Data Analyst & ML Engineer">
+  <meta property="og:description" content="Portfolio of Machine Learning, Data Analytics and Power BI projects.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2306b6d4'/><text x='50' y='68' font-size='56' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects-diary.css">
+  <link rel="stylesheet" href="css/wow.css">
+  <link rel="stylesheet" href="css/cert-bot.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="glow" id="glow"></div>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#home" class="nav__logo" id="navLogo">Abhishek<span class="grad-text">.</span></a>
+      <ul class="nav__list" id="navList">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#certificates">Certificates</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><i class="uil uil-moon"></i></button>
+        <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navList"><i class="uil uil-bars"></i></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="rv">
+          <span class="hero__hi"><span class="dot-live"></span> Open to AI &amp; Data Science roles</span>
+          <h1 class="hero__title">Hi, I'm<br><span class="grad-text" id="heroName">Abhishek Prajapati</span></h1>
+          <p class="hero__role"><span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+          <p class="hero__text" id="heroText"></p>
+          <div class="hero__btns">
+            <a class="btn btn--primary" id="btnResume" href="#" download><i class="uil uil-file-download-alt"></i> Resume</a>
+            <a class="btn btn--ghost" id="btnLinkedin" href="#" target="_blank" rel="noopener"><i class="uil uil-linkedin"></i> LinkedIn</a>
+            <a class="btn btn--ghost" id="btnGithub" href="#" target="_blank" rel="noopener"><i class="uil uil-github"></i> GitHub</a>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="hero__visual rv" style="--d:150ms">
+          <div class="blob"><div class="blob__in"><img id="heroPhoto" src="" alt="" width="340" height="340"></div></div>
+          <span class="chip-float"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="">Python</span>
+          <span class="chip-float"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="">Deep Learning</span>
+          <span class="chip-float"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" alt="">Data Science</span>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section__head rv"><h2 class="section__title">Experience & Education</h2><p class="section__sub">My journey so far, in work and education.</p></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__head rv"><h2 class="section__title">AI &amp; Data Science Stack</h2><p class="section__sub">The tools and technologies I work with every day.</p></div>
+        <div class="tabs" id="skillTabs" role="group" aria-label="Skills filter"></div>
+        <div class="skills" id="skillGrid"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__head rv"><h2 class="section__title">Featured Projects</h2><p class="section__sub">ML models, web apps and dashboards. Click any project to open its full case view.</p></div>
+        <div class="tabs" id="projTabs" role="group" aria-label="Projects filter"></div>
+        <div class="projects" id="projGrid"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section__head rv"><h2 class="section__title">Certifications</h2><p class="section__sub">Swipe or use the arrows to browse the 3D gallery. Click the front card to view it full size.</p></div>
+        <div class="certs" id="certs"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section__head rv"><h2 class="section__title">Let's work together</h2><p class="section__sub">Have a project, internship or role in mind? Send me a message.</p></div>
+        <div class="contact">
+          <div class="info rv">
+            <div class="info__card"><i class="uil uil-envelope"></i><div><b>Email</b><span id="cEmail"></span></div></div>
+            <div class="info__card"><i class="uil uil-map-marker"></i><div><b>Location</b><span id="cLoc"></span></div></div>
+            <a class="info__card" id="cLink" href="#" target="_blank" rel="noopener"><i class="uil uil-linkedin"></i><div><b>LinkedIn</b><span>Connect with me</span></div></a>
+          </div>
+          <form class="form rv" id="contactForm" style="--d:120ms">
+            <input type="hidden" name="access_key" id="accessKey">
+            <input type="hidden" name="subject" value="New message from portfolio">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your full name" required autocomplete="name"></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com" required autocomplete="email"></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="How can I help you?" required></textarea></div>
+            <button class="btn btn--primary" id="sendBtn" type="submit" style="justify-self:start"><i class="uil uil-message"></i> Send message</button>
+            <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__links">
+        <a class="icon-btn" id="fLinkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="uil uil-linkedin"></i></a>
+        <a class="icon-btn" id="fGithub" href="#" target="_blank" rel="noopener" aria-label="GitHub"><i class="uil uil-github"></i></a>
+        <a class="icon-btn" id="fMail" href="#" aria-label="Email"><i class="uil uil-envelope"></i></a>
+      </div>
+      <p>&copy; <span id="year"></span> <span id="footName"></span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="toTop" aria-label="Back to top"><i class="uil uil-arrow-up"></i></button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+    <button class="lb-btn lb-close" aria-label="Close"><i class="uil uil-times"></i></button>
+    <button class="lb-btn lb-prev" aria-label="Previous"><i class="uil uil-angle-left"></i></button>
+    <img id="lbImg" src="" alt="">
+    <p id="lbCap"></p>
+    <button class="lb-btn lb-next" aria-label="Next"><i class="uil uil-angle-right"></i></button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data/data.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/premium.js"></script>
+  <script src="js/projects-diary.js"></script>
+  <script src="js/wow.js"></script>
+  <script src="js/cert-bot.js"></script>
+</body>
+</html>
